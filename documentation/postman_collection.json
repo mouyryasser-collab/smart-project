@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Smart Cold Chain - API",
+    "description": "Collection Postman du Sujet 06. Les réponses indiquées sont contractuelles et ne représentent pas des données inventées.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "deviceId", "value": "" },
+    { "key": "batchId", "value": "" },
+    { "key": "userId", "value": "" },
+    { "key": "alertId", "value": "" }
+  ],
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "item": [
+    {
+      "name": "Authentification",
+      "item": [
+        {
+          "name": "Connexion",
+          "event": [{"listen":"test","script":{"exec":["const json = pm.response.json();","if (pm.response.code === 200 && json.token) pm.collectionVariables.set('token', json.token);"],"type":"text/javascript"}}],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password\"\n}" }
+          },
+          "response": []
+        },
+        { "name": "Utilisateur courant", "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }, "response": [] }
+      ]
+    },
+    {
+      "name": "Utilisateurs - ADMIN",
+      "item": [
+        { "name": "Lister les utilisateurs", "request": { "method": "GET", "url": "{{baseUrl}}/users" }, "response": [] },
+        { "name": "Créer un utilisateur", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/users", "body": { "mode": "raw", "raw": "{\n  \"name\": \"Nom\",\n  \"email\": \"user@example.com\",\n  \"password\": \"password\",\n  \"role\": \"USER\"\n}" } }, "response": [] },
+        { "name": "Modifier un utilisateur", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/users/{{userId}}", "body": { "mode": "raw", "raw": "{\n  \"name\": \"Nom modifié\",\n  \"email\": \"user@example.com\",\n  \"role\": \"ADMIN\"\n}" } }, "response": [] },
+        { "name": "Supprimer un utilisateur", "request": { "method": "DELETE", "url": "{{baseUrl}}/users/{{userId}}" }, "response": [] },
+        { "name": "Preuve 403 - USER sur CRUD ADMIN", "request": { "method": "GET", "url": "{{baseUrl}}/users" }, "response": [{ "name": "Résultat attendu", "code": 403, "status": "Forbidden", "body": "{\n  \"message\": \"Accès administrateur requis\"\n}" }] }
+      ]
+    },
+    {
+      "name": "Appareils",
+      "item": [
+        { "name": "Lister les appareils", "request": { "method": "GET", "url": "{{baseUrl}}/devices" }, "response": [] },
+        { "name": "Créer un appareil", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/devices", "body": { "mode": "raw", "raw": "{\n  \"deviceId\": \"KIT-ESP32-06B-01\",\n  \"name\": \"Chambre froide\",\n  \"location\": \"Réserve\",\n  \"ownerId\": \"USER_ID\",\n  \"status\": \"OFFLINE\",\n  \"ledState\": \"OFF\"\n}" } }, "response": [] },
+        { "name": "Modifier un appareil", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/devices/{{deviceId}}", "body": { "mode": "raw", "raw": "{\n  \"name\": \"Chambre froide principale\",\n  \"location\": \"Réserve A\"\n}" } }, "response": [] },
+        { "name": "Supprimer un appareil", "request": { "method": "DELETE", "url": "{{baseUrl}}/devices/{{deviceId}}" }, "response": [] },
+        { "name": "Commande LED ON", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/devices/{{deviceId}}/command", "body": { "mode": "raw", "raw": "{\n  \"led\": \"ON\"\n}" } }, "response": [] },
+        { "name": "Commande LED OFF", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/devices/{{deviceId}}/command", "body": { "mode": "raw", "raw": "{\n  \"led\": \"OFF\"\n}" } }, "response": [] },
+        { "name": "Commande spike simulé", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/devices/{{deviceId}}/command", "body": { "mode": "raw", "raw": "{\n  \"spike\": true\n}" } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Lots",
+      "item": [
+        { "name": "Lister les lots", "request": { "method": "GET", "url": "{{baseUrl}}/batches" }, "response": [] },
+        { "name": "Créer un lot", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/batches", "body": { "mode": "raw", "raw": "{\n  \"name\": \"LOT-01\",\n  \"productType\": \"Produits laitiers\",\n  \"deviceId\": \"KIT-ESP32-06B-01\",\n  \"minTemp\": 2,\n  \"maxTemp\": 8,\n  \"minHum\": 40,\n  \"maxHum\": 75,\n  \"maxOutOfRangeSec\": 600,\n  \"active\": true\n}" } }, "response": [] },
+        { "name": "Modifier un lot", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/batches/{{batchId}}", "body": { "mode": "raw", "raw": "{\n  \"maxTemp\": 8,\n  \"active\": true\n}" } }, "response": [] },
+        { "name": "Supprimer un lot", "request": { "method": "DELETE", "url": "{{baseUrl}}/batches/{{batchId}}" }, "response": [] }
+      ]
+    },
+    {
+      "name": "Mesures",
+      "item": [
+        { "name": "Historique", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/measurements?deviceId={{deviceId}}&batchId={{batchId}}&from=&to=", "host": ["{{baseUrl}}"], "path": ["measurements"], "query": [{ "key": "deviceId", "value": "{{deviceId}}" }, { "key": "batchId", "value": "{{batchId}}" }, { "key": "from", "value": "" }, { "key": "to", "value": "" }] } }, "response": [] },
+        { "name": "Statistiques", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/measurements/stats?batchId={{batchId}}", "host": ["{{baseUrl}}"], "path": ["measurements", "stats"], "query": [{ "key": "batchId", "value": "{{batchId}}" }] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Alertes",
+      "item": [
+        { "name": "Lister les alertes", "request": { "method": "GET", "url": "{{baseUrl}}/alerts" }, "response": [] },
+        { "name": "Acquitter une alerte", "request": { "method": "PATCH", "url": "{{baseUrl}}/alerts/{{alertId}}/ack" }, "response": [] }
+      ]
+    },
+    {
+      "name": "Audit",
+      "item": [
+        { "name": "Lister les journaux", "request": { "method": "GET", "url": "{{baseUrl}}/audit-logs" }, "response": [] }
+      ]
+    },
+    {
+      "name": "Preuves de sécurité",
+      "item": [
+        { "name": "401 - Sans jeton", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/auth/me" }, "response": [{ "name": "Résultat attendu", "code": 401, "status": "Unauthorized", "body": "{\n  \"message\": \"Jeton manquant ou invalide\"\n}" }] },
+        { "name": "403 - USER sur utilisateurs", "request": { "method": "GET", "url": "{{baseUrl}}/users" }, "response": [{ "name": "Résultat attendu", "code": 403, "status": "Forbidden", "body": "{\n  \"message\": \"Accès administrateur requis\"\n}" }] }
+      ]
+    }
+  ]
+}

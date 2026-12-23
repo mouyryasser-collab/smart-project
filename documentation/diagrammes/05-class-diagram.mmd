@@ -1,0 +1,67 @@
+classDiagram
+    class User {
+      _id
+      name
+      email
+      passwordHash
+      role
+    }
+    class Device {
+      _id
+      deviceId
+      name
+      location
+      ownerId
+      status
+      ledState
+      lastSeen
+    }
+    class Batch {
+      _id
+      name
+      productType
+      deviceId
+      minTemp
+      maxTemp
+      minHum
+      maxHum
+      maxOutOfRangeSec
+      outOfRangeDurationSec
+      verdict
+      active
+    }
+    class Measurement {
+      _id
+      deviceId
+      batchId
+      temperature
+      humidity
+      source
+      timestamp
+      inRange
+    }
+    class Alert {
+      _id
+      type
+      message
+      severity
+      deviceId
+      batchId
+      acknowledged
+      createdAt
+    }
+    class AuditLog {
+      _id
+      action
+      userId
+      role
+      details
+      createdAt
+    }
+    User "1" --> "0..*" Device : owns
+    Device "1" --> "0..*" Batch : monitors
+    Batch "1" --> "0..*" Measurement : contains
+    Device "1" --> "0..*" Measurement : produces
+    Device "1" --> "0..*" Alert : generates
+    Batch "1" --> "0..*" Alert : concerns
+    User "1" --> "0..*" AuditLog : creates

@@ -1,0 +1,27 @@
+flowchart LR
+    ADMIN["ADMIN"]
+    USER["USER"]
+    SYSTEM["Front-end Smart Cold Chain"]
+    UC_AUTH["S'authentifier"]
+    UC_DASH["Consulter le tableau de bord"]
+    UC_DEV["Gérer les appareils"]
+    UC_CMD["Commander la LED / spike"]
+    UC_BATCH["Gérer les lots"]
+    UC_MEAS["Consulter les mesures"]
+    UC_ALERT["Acquitter les alertes"]
+    UC_USER["Gérer les utilisateurs"]
+    UC_AUDIT["Consulter les journaux"]
+    ADMIN --> UC_AUTH
+    USER --> UC_AUTH
+    ADMIN --> UC_DASH
+    USER --> UC_DASH
+    ADMIN --> UC_DEV
+    ADMIN --> UC_BATCH
+    ADMIN --> UC_USER
+    ADMIN --> UC_AUDIT
+    ADMIN --> UC_CMD
+    USER --> UC_CMD
+    ADMIN --> UC_MEAS
+    USER --> UC_MEAS
+    ADMIN --> UC_ALERT
+    USER --> UC_ALERT

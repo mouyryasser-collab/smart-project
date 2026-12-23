@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant ESP as ESP32
+    participant MQTT as HiveMQ Cloud
+    participant API as Backend Express
+    participant DB as MongoDB Atlas
+    participant UI as React Dashboard
+    ESP->>MQTT: Publication mesure TLS 8883
+    MQTT-->>API: Relai du message
+    API->>API: Valider les seuils du lot
+    API->>DB: Enregistrer mesure / durée / verdict
+    UI->>API: GET /measurements (polling)
+    API->>DB: Lire l'historique
+    DB-->>API: Mesures
+    API-->>UI: JSON des mesures

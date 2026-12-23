@@ -1,0 +1,19 @@
+flowchart TB
+    USERS["users"]
+    DEVICES["devices"]
+    BATCHES["batches"]
+    MEASUREMENTS["measurements"]
+    ALERTS["alerts"]
+    AUDIT["auditlogs"]
+    IDX_USERS["email unique"]
+    IDX_DEVICES["deviceId unique / ownerId"]
+    IDX_BATCHES["deviceId / active"]
+    IDX_MEASUREMENTS["timestamp / deviceId / batchId"]
+    IDX_ALERTS["createdAt / acknowledged / severity"]
+    IDX_AUDIT["createdAt / userId"]
+    USERS --- IDX_USERS
+    DEVICES --- IDX_DEVICES
+    BATCHES --- IDX_BATCHES
+    MEASUREMENTS --- IDX_MEASUREMENTS
+    ALERTS --- IDX_ALERTS
+    AUDIT --- IDX_AUDIT
