@@ -7,6 +7,7 @@ const mqtt = require('mqtt');
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use('/api/auth', require('./src/routes/auth'));
 
 // MongoDB Atlas
 mongoose.connect(process.env.MONGO_URI)
