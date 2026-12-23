@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant USER as Utilisateur autorisé
+    participant UI as React
+    participant API as Backend Express
+    participant MQTT as HiveMQ Cloud
+    participant ESP as ESP32
+    USER->>UI: ON / OFF / Spike
+    UI->>API: POST /devices/:id/command
+    API->>API: Vérifier JWT, rôle et propriété
+    API->>MQTT: Publier la commande
+    MQTT-->>ESP: Relai MQTT
+    ESP-->>MQTT: État / accusé
+    MQTT-->>API: Mise à jour éventuelle
+    API-->>UI: Résultat de la commande

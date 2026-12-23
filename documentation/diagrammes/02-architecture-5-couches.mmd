@@ -1,0 +1,10 @@
+flowchart TB
+    ESP["ESP32"]
+    MQTT["HiveMQ Cloud MQTT TLS/8883"]
+    API["Backend Node.js / Express"]
+    DB["MongoDB Atlas"]
+    UI["React / Vite"]
+    ESP -->|"Température, humidité, source"| MQTT
+    MQTT -->|"Abonnement MQTT"| API
+    API <-->|"CRUD / données"| DB
+    UI <-->|"REST + Bearer JWT"| API
