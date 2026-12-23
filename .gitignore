@@ -1,0 +1,9 @@
+node_modules/
+.env
+backend/.env
+frontend/.env
+esp32/config/secrets.h
+dist/
+build/
+*.log
+.DS_Store
