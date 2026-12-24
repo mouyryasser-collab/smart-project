@@ -35,8 +35,8 @@ export default function Dashboard() {
   if (loading) return <Loading label="Chargement du tableau de bord..." />;
   if (error) return <ErrorState message={error} onRetry={load} />;
 
-  const online = data.devices.filter((d) => d.status === 'ONLINE').length;
-  const critical = data.alerts.filter((a) => a.severity === 'CRITICAL' && !a.acknowledged).length;
+  const online = data.devices.filter((d) => d.status === 'online').length;
+  const critical = data.alerts.filter((a) => a.severity === 'critical' && !a.acknowledged).length;
   const latest = data.measurements.at(-1);
   const cards = [
     { label: 'Appareils', value: data.devices.length, icon: Radio, tone: 'blue' },
@@ -56,7 +56,7 @@ export default function Dashboard() {
       </section>
       <section className="dashboard-grid">
         <div className="panel">
-          <div className="panel-header"><h2>Mesure actuelle</h2><span className={`source-badge ${latest?.source === 'REAL' ? 'real' : 'simulated'}`}>{latest?.source || 'INDISPONIBLE'}</span></div>
+          <div className="panel-header"><h2>Mesure actuelle</h2><span className={`source-badge ${latest?.source === 'real' ? 'real' : 'simulated'}`}>{latest?.source || 'INDISPONIBLE'}</span></div>
           {latest ? (
             <div className="current-reading">
               <div><Thermometer size={22} /><span>Température</span><strong>{latest.temperature} °C</strong></div>
@@ -69,7 +69,7 @@ export default function Dashboard() {
           <div className="panel-header"><h2>État des appareils</h2></div>
           <div className="device-status-list">
             {data.devices.map((d) => (
-              <div key={d._id}><div className={`status-dot ${d.status === 'ONLINE' ? 'online' : 'offline'}`} /><div><strong>{d.name}</strong><small>{d.deviceId}</small></div><span className="led">{d.ledState === 'ON' ? 'LED ON' : 'LED OFF'}</span></div>
+              <div key={d._id}><div className={`status-dot ${d.status === 'online' ? 'online' : 'offline'}`} /><div><strong>{d.name}</strong><small>{d.deviceId}</small></div><span className="led">{d.ledState === 'ON' ? 'LED ON' : 'LED OFF'}</span></div>
             ))}
           </div>
         </div>

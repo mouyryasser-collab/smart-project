@@ -25,7 +25,7 @@ export default function Alerts() {
     <div>
       <div className="page-heading"><div><p>Incidents et notifications</p><h1>Alertes</h1></div></div>
       {error && <ErrorState message={error} onRetry={load} />}
-      <div className="toolbar"><select value={severity} onChange={(e) => setSeverity(e.target.value)}><option value="ALL">Toutes les gravités</option><option value="CRITICAL">Critique</option><option value="WARNING">Avertissement</option><option value="INFO">Information</option></select><select value={ack} onChange={(e) => setAck(e.target.value)}><option value="ALL">Tous les statuts</option><option value="ACK">Acquittées</option><option value="UNACK">Non acquittées</option></select></div>
+      <div className="toolbar"><select value={severity} onChange={(e) => setSeverity(e.target.value)}><option value="ALL">Toutes les gravités</option><option value="critical">Critique</option><option value="warning">Avertissement</option><option value="info">Information</option></select><select value={ack} onChange={(e) => setAck(e.target.value)}><option value="ALL">Tous les statuts</option><option value="ACK">Acquittées</option><option value="UNACK">Non acquittées</option></select></div>
       {filtered.length === 0 ? <EmptyState title="Aucune alerte" text="Aucune alerte ne correspond aux filtres." /> : (
         <div className="alert-list">{filtered.map((a) => (
           <article className={`alert-card ${a.severity.toLowerCase()}`} key={a._id}>
