@@ -1,6 +1,6 @@
 # Smart Cold Chain Monitoring System
 
-Interface frontend du projet universitaire « Smart Cold Chain Monitoring System — Sujet 06 — Équipe B ». Cette partie est réalisée par le Membre 2.
+Interface frontend du projet universitaire « Smart Cold Chain Monitoring System — Sujet 06 — Équipe B ». Cette partie est réalisée par Oumayma Lohiss.
 
 ## Description
 La plateforme surveille la température, l'humidité, les lots et les appareils frigorifiques. Elle affiche les verdicts CONFORME / NON CONFORME, les durées cumulées hors seuil, les alertes, les sources REAL / SIMULATED et les états des appareils.
@@ -42,7 +42,7 @@ documentation/
   database/
 backend/     # Membre 1
 esp32/       # Membre 1
-database/    # Documentation Membre 2
+database/    # Documentation Oumayma Lohiss
 ```
 
 ## Installation
@@ -96,7 +96,7 @@ Les diagrammes sont disponibles dans `documentation/diagrammes/`:
 6. Collections MongoDB et index.
 
 ## Responsabilités
-- Membre 2: frontend React, collection Postman, rapports, documentation de base et README.
+- Oumayma Lohiss: frontend React, collection Postman, rapports, documentation de base et README.
 - Membre 1: backend, ESP32 et intégration MQTT/MongoDB.
 
 Les dossiers `backend/` et `esp32/` ne sont pas modifiés par cette implémentation frontend.
