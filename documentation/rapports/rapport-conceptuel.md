@@ -4,7 +4,7 @@
 La chaîne de données est organisée en cinq couches:
 
 1. Capteurs et ESP32.
-2. Broker HiveMQ Cloud MQTT en TLS sur le port 8883.
+2. Broker EMQX Cloud MQTT en TLS sur le port 8883.
 3. Backend Node.js / Express.
 4. Base MongoDB Atlas.
 5. Interface React.

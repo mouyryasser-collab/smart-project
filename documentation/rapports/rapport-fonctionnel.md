@@ -1,7 +1,7 @@
 # Rapport fonctionnel
 
 ## Projet
-Smart Cold Chain est un système universitaire de suivi des conditions frigorifiques. Il associe un ESP32, HiveMQ Cloud MQTT, un backend Express, MongoDB Atlas et une interface React.
+Smart Cold Chain est un système universitaire de suivi des conditions frigorifiques. Il associe un ESP32, EMQX Cloud MQTT, un backend Express, MongoDB Atlas et une interface React.
 
 ## Objectifs
 - Superviser la température et l'humidité.
