@@ -25,10 +25,10 @@ L'utilisateur consulte le tableau de bord, les appareils, les lots, les mesures 
 - Gestion de l'affichage des appareils, lots, mesures et alertes.
 - CRUD utilisateur, appareil et lot via les contrats API prévus.
 - Historique Recharts avec seuils, filtres et tableau.
-- Mode mock complet avec données clairement identifiées.
+- Utilisation exclusive de l'API réelle; aucune mesure n'est générée dans le frontend. La source affichée est celle reçue du backend/firmware.
 
 ## États gérés
 Chargement, succès, données vides, erreur API, formulaire invalide, accès interdit et absence de session.
 
 ## Limites
-Le backend réel n'est pas inclus dans ce dépôt. Les résultats CRUD sont donc soumis à l'intégration avec l'API Membre 1. Les tests complets avec MQTT et MongoDB doivent être réalisés avec cette implémentation.
+Le backend et le firmware sont présents sur la branche distante d'intégration `origin/main` et sont maintenus par Yasser. La branche locale `frontend-dashboard` ne contient que le frontend et ses documents. Les préférences USER et l'historique personnel des commandes ne sont pas exposés par les routes actuelles et ne sont donc pas implémentés dans l'interface. Le build frontend et les tests mock ne prouvent pas le fonctionnement d'un broker EMQX, d'un ESP32 physique ou d'une base MongoDB; ces intégrations doivent être vérifiées après synchronisation des branches, avec le matériel et les services réels.

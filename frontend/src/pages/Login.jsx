@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { ThermometerSnowflake } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-import { mockEnabled } from '../services/api';
 
 export default function Login() {
   const { user, login } = useAuth();
@@ -31,7 +30,6 @@ export default function Login() {
     <div className="login-page">
       <form className="login-card" onSubmit={submit}>
         <div className="login-brand"><ThermometerSnowflake size={34} /><div><strong>Smart Cold Chain</strong><span>Monitoring frigorifique</span></div></div>
-        {mockEnabled && <div className="info-banner">Mode démonstration — données simulées</div>}
         <h1>Connexion</h1>
         {error && <div className="form-error">{error}</div>}
         <label>Adresse e-mail<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="nom@exemple.fr" /></label>

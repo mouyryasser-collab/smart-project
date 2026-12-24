@@ -6,14 +6,16 @@ flowchart TB
     ALERTS["alerts"]
     AUDIT["auditlogs"]
     IDX_USERS["email unique"]
-    IDX_DEVICES["deviceId unique / ownerId"]
-    IDX_BATCHES["deviceId / active"]
-    IDX_MEASUREMENTS["timestamp / deviceId / batchId"]
-    IDX_ALERTS["createdAt / acknowledged / severity"]
-    IDX_AUDIT["createdAt / userId"]
+    IDX_DEVICES["deviceId unique"]
+    IDX_BATCHES["deviceId"]
+    IDX_MEASUREMENTS["deviceId+timestamp / batchId+timestamp / TTL 90j"]
+    IDX_ALERTS["deviceId+createdAt"]
+    IDX_AUDIT["createdAt"]
+    OWNER_INDEX["ownerId+deviceId recommandé, non déclaré"]
     USERS --- IDX_USERS
     DEVICES --- IDX_DEVICES
     BATCHES --- IDX_BATCHES
     MEASUREMENTS --- IDX_MEASUREMENTS
     ALERTS --- IDX_ALERTS
     AUDIT --- IDX_AUDIT
+    DEVICES -.-> OWNER_INDEX

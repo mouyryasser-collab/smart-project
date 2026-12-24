@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { getMe, login as loginRequest } from '../services/authService';
 
 const AuthContext = createContext(null);
@@ -6,32 +6,37 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [restoreError, setRestoreError] = useState('');
 
-  useEffect(() => {
-    let active = true;
-    const restore = async () => {
-      const token = localStorage.getItem('scm_token');
-      if (!token) {
-        if (active) setLoading(false);
-        return;
-      }
-      try {
-        const me = await getMe();
-        if (active) setUser(me);
-      } catch {
+  const restoreSession = useCallback(async () => {
+    const token = localStorage.getItem('scm_token');
+    setRestoreError('');
+    if (!token) {
+      setUser(null);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    try {
+      setUser(await getMe());
+    } catch (error) {
+      if ([401, 403].includes(error.response?.status)) {
         localStorage.removeItem('scm_token');
-        if (active) setUser(null);
-      } finally {
-        if (active) setLoading(false);
+        setUser(null);
+      } else {
+        setRestoreError(error.response?.data?.message || 'Impossible de vérifier la session auprès de l’API.');
       }
-    };
-    restore();
-    return () => { active = false; };
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => { restoreSession(); }, [restoreSession]);
 
   const login = async (credentials) => {
     const data = await loginRequest(credentials);
     localStorage.setItem('scm_token', data.token);
+    setRestoreError('');
     setUser(data.user);
     return data.user;
   };
@@ -39,9 +44,10 @@ export function AuthProvider({ children }) {
   const logout = () => {
     localStorage.removeItem('scm_token');
     setUser(null);
+    setRestoreError('');
   };
 
-  return <AuthContext.Provider value={{ user, loading, login, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading, restoreError, restoreSession, login, logout }}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);

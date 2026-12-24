@@ -1,3 +1,4 @@
+import React from 'react';
 import { AlertCircle, RefreshCcw } from 'lucide-react';
 
 export function Loading({ label = 'Chargement...' }) {

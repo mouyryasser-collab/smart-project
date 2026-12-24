@@ -4,10 +4,13 @@ sequenceDiagram
     participant API as Backend Express
     participant DB as MongoDB Atlas
     participant UI as React Dashboard
+    Note over ESP,MQTT: Topics telemetry and status under kit-esp32/06/B/team06b/deviceId/
+    Note over ESP,MQTT: LWT retained with offline status on the status topic
+    Note over ESP,MQTT: Telemetry JSON contains deviceId, timestamp, source real or simulated, temperature, humidity and led
     ESP->>MQTT: Publication mesure TLS 8883
     MQTT-->>API: Relai du message
     API->>API: Valider les seuils du lot
-    API->>DB: Enregistrer mesure / durée / verdict
+    API->>DB: Enregistrer avec l'heure serveur; mise à jour durée / verdict
     UI->>API: GET /measurements (polling)
     API->>DB: Lire l'historique
     DB-->>API: Mesures

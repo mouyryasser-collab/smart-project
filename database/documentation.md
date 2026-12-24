@@ -1,10 +1,8 @@
 # Documentation du projet Smart Cold Chain
 
-Ce dossier contient les livrables du Membre 2:
+Ce dossier contient la documentation MongoDB préparée par Oumayma Lohiss et le seed préparé par Yasser:
 
-- `postman_collection.json`: contrat API, variables et preuves 401/403.
-- `diagrammes/`: six diagrammes Mermaid.
-- `rapports/`: rapports fonctionnel, conceptuel et technique.
-- `database/collections-et-index.md`: modèle MongoDB proposé.
+- `collections-et-index.md`: modèle des collections, index effectivement présents, rétention et recommandations.
+- `seed.js`: initialisation des données, maintenue par Yasser.
 
-Le frontend est situé dans `frontend/`. Il utilise le mode réel par défaut et le mode simulation via `VITE_USE_MOCK=true`.
+Les diagrammes, rapports et la collection Postman sont dans `documentation/`. Le frontend est situé dans `frontend/` et utilise l'API réelle configurée par `VITE_API_URL`; il ne contient pas de générateur de mesures ou de backend simulé.
