@@ -1,8 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Activity, AlertTriangle, ClipboardList, LayoutDashboard, LogOut, Menu, Package, ThermometerSnowflake, UserCog, Users } from 'lucide-react';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
-import { mockEnabled } from '../../services/api';
 
 const links = [
   { to: '/', label: 'Tableau de bord', icon: LayoutDashboard },
@@ -53,7 +52,6 @@ export default function Layout() {
         <header className="topbar">
           <button className="menu-button" aria-label="Ouvrir le menu" onClick={() => setOpen(true)}><Menu size={22} /></button>
           <div>
-            {mockEnabled && <span className="mock-badge">DONNÉES SIMULÉES</span>}
             <span className="live-dot" /> Système opérationnel
           </div>
           <UserCog size={18} />

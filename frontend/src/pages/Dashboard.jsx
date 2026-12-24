@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Package, Radio, Thermometer, Droplets, Activity } from 'lucide-react';
 import { deviceService, batchService, measurementService, alertService } from '../services/resourceService';
 import { EmptyState, ErrorState, Loading } from '../components/common';
+import { formatApiValue, getSourcePresentation, normalizeApiValue } from '../utils/apiValues';
 
 export default function Dashboard() {
   const [data, setData] = useState({ devices: [], batches: [], measurements: [], alerts: [] });
@@ -35,9 +36,12 @@ export default function Dashboard() {
   if (loading) return <Loading label="Chargement du tableau de bord..." />;
   if (error) return <ErrorState message={error} onRetry={load} />;
 
-  const online = data.devices.filter((d) => d.status === 'ONLINE').length;
-  const critical = data.alerts.filter((a) => a.severity === 'CRITICAL' && !a.acknowledged).length;
+  const online = data.devices.filter((d) => normalizeApiValue(d.status) === 'online').length;
+  const critical = data.alerts.filter((a) => normalizeApiValue(a.severity) === 'critical' && !a.acknowledged).length;
   const latest = data.measurements.at(-1);
+  const source = latest
+    ? getSourcePresentation(latest.source)
+    : { label: 'INDISPONIBLE', className: 'unknown' };
   const cards = [
     { label: 'Appareils', value: data.devices.length, icon: Radio, tone: 'blue' },
     { label: 'En ligne', value: online, icon: Activity, tone: 'green' },
@@ -56,7 +60,7 @@ export default function Dashboard() {
       </section>
       <section className="dashboard-grid">
         <div className="panel">
-          <div className="panel-header"><h2>Mesure actuelle</h2><span className={`source-badge ${latest?.source === 'REAL' ? 'real' : 'simulated'}`}>{latest?.source || 'INDISPONIBLE'}</span></div>
+          <div className="panel-header"><h2>Mesure actuelle</h2><span className={`source-badge ${source.className}`}>{source.label}</span></div>
           {latest ? (
             <div className="current-reading">
               <div><Thermometer size={22} /><span>Température</span><strong>{latest.temperature} °C</strong></div>
@@ -69,7 +73,7 @@ export default function Dashboard() {
           <div className="panel-header"><h2>État des appareils</h2></div>
           <div className="device-status-list">
             {data.devices.map((d) => (
-              <div key={d._id}><div className={`status-dot ${d.status === 'ONLINE' ? 'online' : 'offline'}`} /><div><strong>{d.name}</strong><small>{d.deviceId}</small></div><span className="led">{d.ledState === 'ON' ? 'LED ON' : 'LED OFF'}</span></div>
+              <div key={d._id}><div className={`status-dot ${normalizeApiValue(d.status) === 'online' ? 'online' : 'offline'}`} /><div><strong>{d.name}</strong><small>{d.deviceId}</small></div><span className="led">LED {formatApiValue(d.ledState)}</span></div>
             ))}
           </div>
         </div>
@@ -78,7 +82,7 @@ export default function Dashboard() {
         <div className="panel-header"><h2>Lots surveillés</h2></div>
         {data.batches.length === 0 ? <EmptyState title="Aucun lot" text="Créez un lot depuis la page Lots." /> : (
           <div className="table-wrap"><table><thead><tr><th>Lot</th><th>Produit</th><th>Température</th><th>Humidité</th><th>Hors plage</th><th>Verdict</th></tr></thead><tbody>
-            {data.batches.map((b) => <tr key={b._id}><td><strong>{b.name}</strong></td><td>{b.productType}</td><td>{b.minTemp} à {b.maxTemp} °C</td><td>{b.minHum} à {b.maxHum} %</td><td>{Math.floor(b.outOfRangeDurationSec / 60)} min {b.outOfRangeDurationSec % 60} s</td><td><span className={`verdict ${b.verdict === 'CONFORME' ? 'ok' : 'bad'}`}>{b.verdict}</span></td></tr>)}
+            {data.batches.map((b) => <tr key={b._id}><td><strong>{b.name}</strong></td><td>{b.productType}</td><td>{b.minTemp} à {b.maxTemp} °C</td><td>{b.minHum} à {b.maxHum} %</td><td>{Math.floor(b.outOfRangeDurationSec / 60)} min {b.outOfRangeDurationSec % 60} s</td><td><span className={`verdict ${normalizeApiValue(b.verdict) === 'conforme' ? 'ok' : 'bad'}`}>{formatApiValue(b.verdict)}</span></td></tr>)}
           </tbody></table></div>
         )}
       </section>

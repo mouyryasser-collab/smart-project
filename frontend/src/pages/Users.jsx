@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { userService } from '../services/resourceService';
 import { EmptyState, ErrorState, Loading, Modal } from '../components/common';

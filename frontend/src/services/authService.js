@@ -1,5 +1,4 @@
-import api, { mockEnabled } from './api';
-import { mockApi } from './mockApi';
+import api from './api';
 
-export const login = (body) => mockEnabled ? mockApi.login(body) : api.post('/auth/login', body).then((r) => r.data);
-export const getMe = () => mockEnabled ? mockApi.me() : api.get('/auth/me').then((r) => r.data);
+export const login = (body) => api.post('/auth/login', body).then((r) => r.data);
+export const getMe = () => api.get('/auth/me').then((r) => r.data);

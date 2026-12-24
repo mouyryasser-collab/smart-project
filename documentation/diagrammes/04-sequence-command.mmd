@@ -5,10 +5,12 @@ sequenceDiagram
     participant MQTT as EMQX Cloud
     participant ESP as ESP32
     USER->>UI: ON / OFF / Spike
-    UI->>API: POST /devices/:id/command
+    UI->>API: POST /devices/:mongoId/command
     API->>API: Vérifier JWT, rôle et propriété
-    API->>MQTT: Publier la commande
+    API->>MQTT: Publier sur kit-esp32/06/B/team06b/deviceId/command
     MQTT-->>ESP: Relai MQTT
-    ESP-->>MQTT: État / accusé
-    MQTT-->>API: Mise à jour éventuelle
-    API-->>UI: Résultat de la commande
+    ESP->>ESP: Appliquer la commande à la LED GPIO 2
+    API-->>UI: HTTP 202, commande publiée
+    ESP->>MQTT: Prochaine télémétrie avec l'état LED
+    MQTT-->>API: Télémétrie reçue
+    API->>DB: Mettre à jour ledState et enregistrer la mesure

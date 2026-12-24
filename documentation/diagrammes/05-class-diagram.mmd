@@ -3,8 +3,8 @@ classDiagram
       _id
       name
       email
-      passwordHash
-      role
+      password: bcrypt hash
+      role: ADMIN or USER
     }
     class Device {
       _id
@@ -12,8 +12,8 @@ classDiagram
       name
       location
       ownerId
-      status
-      ledState
+      status: online or offline
+      ledState: ON or OFF
       lastSeen
     }
     class Batch {
@@ -36,15 +36,15 @@ classDiagram
       batchId
       temperature
       humidity
-      source
+      source: real or simulated
       timestamp
       inRange
     }
     class Alert {
       _id
-      type
+      type: THRESHOLD, OFFLINE, NON_CONFORME
       message
-      severity
+      severity: info, warning, critical
       deviceId
       batchId
       acknowledged
