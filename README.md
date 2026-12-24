@@ -9,7 +9,7 @@ La plateforme surveille la température, l'humidité, les lots et les appareils 
 
 ```text
 ESP32
-  -> HiveMQ Cloud MQTT (TLS, port 8883)
+  -> EMQX Cloud MQTT (TLS, port 8883)
   -> Backend Node.js / Express
   -> MongoDB Atlas
   -> Frontend React

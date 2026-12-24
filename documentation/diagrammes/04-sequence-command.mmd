@@ -2,7 +2,7 @@ sequenceDiagram
     participant USER as Utilisateur autorisé
     participant UI as React
     participant API as Backend Express
-    participant MQTT as HiveMQ Cloud
+    participant MQTT as EMQX Cloud
     participant ESP as ESP32
     USER->>UI: ON / OFF / Spike
     UI->>API: POST /devices/:id/command
