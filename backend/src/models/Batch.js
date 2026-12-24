@@ -13,6 +13,8 @@ const batchSchema = new mongoose.Schema(
     outOfRangeDurationSec: { type: Number, default: 0 },
     verdict: { type: String, enum: ['CONFORME', 'NON CONFORME'], default: 'CONFORME' },
     active: { type: Boolean, default: true },
+    lastMeasureAt: { type: Date },
+    lastOutOfRange: { type: Boolean, default: false },
   },
   { timestamps: true }
 );
