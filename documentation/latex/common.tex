@@ -1,0 +1,70 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{float}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+
+\definecolor{navy}{HTML}{0F1F3D}
+\definecolor{blue}{HTML}{2563EB}
+\definecolor{green}{HTML}{16A34A}
+\definecolor{red}{HTML}{DC2626}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{lightgray}{HTML}{F3F6FA}
+\definecolor{linegray}{HTML}{D8DEE8}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=blue,
+  citecolor=navy
+}
+\setlist[itemize]{leftmargin=7mm,itemsep=2pt}
+\setlist[enumerate]{leftmargin=7mm,itemsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{plain}
+
+\newcommand{\projecttitle}{Smart Cold Chain Monitoring System}
+\newcommand{\projectsubject}{Sujet 06 -- Équipe B}
+\newcommand{\projectmember}{Oumayma Lohiss -- Membre 2}
+\newcommand{\projectyasser}{Yasser -- Membre 1}
+
+\newcommand{\reportcover}[2]{%
+\begin{titlepage}
+\centering
+\vspace*{18mm}
+{\Huge\bfseries \projecttitle\par}
+\vspace{4mm}
+{\Large \projectsubject\par}
+\vspace{12mm}
+\colorbox{navy}{\begin{minipage}{0.82\textwidth}
+\centering\vspace{5mm}
+\color{white}
+{\Large\bfseries #1\par}
+\vspace{2mm}
+{\normalsize #2\par}
+\vspace{5mm}
+\end{minipage}}
+\vfill
+\begin{tabular}{ll}
+\textbf{Responsable frontend/documentation} & Oumayma Lohiss\\
+\textbf{Responsable backend/ESP32/MQTT} & Yasser\\
+\textbf{Broker autorisé} & EMQX Cloud MQTT sur TLS/8883\\
+\textbf{Projet} & Universitaire -- Smart Cold Chain\\
+\end{tabular}
+\vfill
+{\large Année universitaire 2025--2026\par}
+\end{titlepage}
+\tableofcontents
+\clearpage
+}

@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\input{../common.tex}
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{12mm}{\Huge\bfseries Diagramme de classes\par}\vspace{4mm}{\Large Entités du système\par}\vfill
+\begin{tikzpicture}[>=Stealth,node distance=11mm,
+class/.style={draw,rounded corners,fill=white,minimum width=42mm,align=left,font=\scriptsize},
+title/.style={fill=navy,text=white,minimum width=42mm,align=center,font=\scriptsize\bfseries}]
+\node[class] (user) {\begin{tabular}{l}\_\_id\\name\\email\\password (bcrypt)\\role: ADMIN | USER\end{tabular}};
+\node[title,above=0mm of user] {User};
+\node[class,right=45mm of user] (device) {\begin{tabular}{l}\_\_id\\deviceId\\name\\location\\ownerId\\status: online | offline\\ledState: ON | OFF\\lastSeen\end{tabular}};
+\node[title,above=0mm of device] {Device};
+\node[class,right=45mm of device] (batch) {\begin{tabular}{l}\_\_id\\name\\productType\\deviceId\\min/maxTemp\\min/maxHum\\outOfRangeDurationSec\\verdict\\active\end{tabular}};
+\node[title,above=0mm of batch] {Batch};
+\node[class,below=38mm of device] (measurement) {\begin{tabular}{l}\_\_id\\deviceId\\batchId\\temperature\\humidity\\source: real | simulated\\timestamp\\inRange\end{tabular}};
+\node[title,above=0mm of measurement] {Measurement};
+\node[class,below=38mm of user] (alert) {\begin{tabular}{l}\_\_id\\type\\message\\severity\\deviceId\\batchId\\acknowledged\\createdAt\end{tabular}};
+\node[title,above=0mm of alert] {Alert};
+\node[class,below=38mm of batch] (audit) {\begin{tabular}{l}\_\_id\\action\\userId\\role\\details\\createdAt\end{tabular}};
+\node[title,above=0mm of audit] {AuditLog};
+\draw[->,thick] (user) -- node[above,font=\scriptsize]{possède} (device);
+\draw[->,thick] (device) -- node[above,font=\scriptsize]{surveille} (batch);
+\draw[->,thick] (device) -- node[left,font=\scriptsize]{produit} (measurement);
+\draw[->,thick] (batch) -- node[right,font=\scriptsize]{mesures du lot} (measurement);
+\draw[->,thick] (device) -- node[left,font=\scriptsize]{génère} (alert);
+\draw[->,thick] (batch) -- node[right,font=\scriptsize]{concerne} (alert);
+\draw[->,thick] (user) -- node[left,font=\scriptsize]{crée} (audit);
+\end{tikzpicture}
+\vfill
+\end{titlepage}
+\section*{Relations principales}
+Les relations sont principalement référencées avec les identifiants MongoDB plutôt qu'imbriquées dans un seul document.
+\end{document}

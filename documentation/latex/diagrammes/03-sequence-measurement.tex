@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\input{../common.tex}
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{15mm}{\Huge\bfseries Séquence de mesure\par}\vspace{4mm}{\Large ESP32 -- EMQX -- Backend -- MongoDB -- React\par}\vfill
+\begin{tikzpicture}[>=Stealth,
+actor/.style={draw,rounded corners,fill=navy,text=white,minimum width=25mm,minimum height=10mm,align=center,font=\small\bfseries},
+life/.style={dashed,thin,linegray},
+arrow/.style={->,thick,blue},
+box/.style={draw,rounded corners,fill=lightgray,align=left,font=\scriptsize}]
+\node[actor] (esp) {ESP32};
+\node[actor,right=22mm of esp] (mqtt) {EMQX};
+\node[actor,right=22mm of mqtt] (api) {Backend};
+\node[actor,right=22mm of api] (db) {MongoDB};
+\node[actor,right=22mm of db] (ui) {React};
+\foreach \n in {esp,mqtt,api,db,ui}{\draw[life] (\n.south) -- ++(0,-118mm);}
+\draw[arrow] ([yshift=-12mm]esp.south) -- node[above,font=\scriptsize]{Publier telemetry} ([yshift=-12mm]mqtt.south);
+\draw[arrow] ([yshift=-28mm]mqtt.south) -- node[above,font=\scriptsize]{Relay MQTT} ([yshift=-28mm]api.south);
+\draw[arrow] ([yshift=-44mm]api.south) -- node[above,font=\scriptsize]{Valider et calculer} ([yshift=-44mm]db.south);
+\draw[arrow] ([yshift=-60mm]api.south) ++(-10mm,0) -- ++(-10mm,-12mm) -| ([yshift=-60mm]api.south);
+\draw[arrow] ([yshift=-78mm]ui.south) -- node[above,font=\scriptsize]{GET /measurements} ([yshift=-78mm]api.south);
+\draw[arrow] ([yshift=-94mm]api.south) -- node[above,font=\scriptsize]{Lire historique} ([yshift=-94mm]db.south);
+\draw[->,thick,green] ([yshift=-108mm]db.south) -- node[above,font=\scriptsize]{Mesures JSON} ([yshift=-108mm]api.south);
+\draw[->,thick,green] ([yshift=-116mm]api.south) -- node[above,font=\scriptsize]{Réponse REST} ([yshift=-116mm]ui.south);
+\end{tikzpicture}
+\vfill
+\end{titlepage}
+\section*{Données de télémétrie}
+\texttt{deviceId, timestamp, source (real|simulated), temperature, humidity, led}
+\end{document}
