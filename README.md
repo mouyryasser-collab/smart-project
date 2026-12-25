@@ -102,18 +102,6 @@ Les diagrammes sont disponibles dans `documentation/diagrammes/`:
 5. Diagramme de classes;
 6. Collections MongoDB et index.
 
-## Rapports PDF / LaTeX
-Les sources prêtes à compiler sont disponibles dans `documentation/latex/`:
-- trois rapports dans `documentation/latex/rapports/`;
-- six diagrammes TikZ dans `documentation/latex/diagrammes/`;
-- script Windows `documentation/latex/build-latex.ps1`.
-
-Après installation de MiKTeX ou TeX Live:
-
-```powershell
-cd documentation\latex
-.\build-latex.ps1
-```
 
 ## Responsabilités
 - Oumayma Lohiss: frontend React, collection Postman, rapports, documentation de base et README.
